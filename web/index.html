@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DisasterMap AI · Image comparison</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg width="37" height="37" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M18 3L34 12L18 21L2 12Z" fill="#ffb75e" />
+            <path
+              d="M2 18L18 27L34 18M2 24L18 33L34 24"
+              fill="none"
+              stroke="#ffb75e"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            /></svg
+          >DisasterMap <em>AI</em></strong
+        ><span class="local">● &nbsp; Local workspace</span
+        ><button id="demo">Sindh demo</button
+        ><button class="primary" id="new">＋ New comparison</button>
+      </nav>
+    </header>
+    <main>
+      <div class="row heading">
+        <div>
+          <div id="tag">Satellite change detection</div>
+          <h1 id="title">Sindh, Pakistan</h1>
+          <p id="meta">Landsat 8 &amp; 9 · False color · August 2022</p>
+        </div>
+        <div class="line">
+          <button id="about">Model &amp; data</button
+          ><button id="download" disabled>↓ Export results</button>
+        </div>
+      </div>
+      <div id="error" role="alert"></div>
+      <div class="columns">
+        <section class="map">
+          <div class="row toolbar">
+            <div class="line tabs">
+              <button data-layer="compare" class="active">Compare</button
+              ><button data-layer="before">Before</button
+              ><button data-layer="after">After</button
+              ><button data-layer="overlay">Changes</button
+              ><button data-layer="mask">Mask</button>
+            </div>
+            <label class="check"
+              ><input id="highlight" type="checkbox" checked /> Highlight
+              changes</label
+            >
+          </div>
+          <div class="stage" id="stage">
+            <canvas
+              tabindex="0"
+              aria-label="Image viewer. Use arrow keys to pan and plus or minus to zoom."
+              id="canvas"
+            ></canvas>
+            <div id="before" class="date"></div>
+            <div id="after" class="date"></div>
+            <div id="zoom">
+              <button id="plus" aria-label="Zoom in">＋</button
+              ><button id="minus" aria-label="Zoom out">−</button
+              ><button id="fit">Fit</button>
+            </div>
+            <div id="busy" role="status">Comparing images…</div>
+          </div>
+          <div class="row status">
+            <span id="legend"><i></i> Flagged change</span
+            ><label id="slider"
+              >Split
+              <input
+                id="split"
+                type="range"
+                min="5"
+                max="95"
+                value="39" /></label
+            ><code id="coords">Drag to pan · Scroll to zoom</code>
+          </div>
+        </section>
+        <aside>
+          <section>
+            <div class="row">
+              <h2>Scene summary</h2>
+              <button class="link" id="regions">Regions →</button>
+            </div>
+            <div id="percent">—</div>
+            <p>of valid pixels flagged</p>
+            <div class="meter"><div id="bar"></div></div>
+            <dl>
+              <dt>Changed pixels</dt>
+              <dd id="pixels">—</dd>
+              <dt>Connected regions</dt>
+              <dd id="count">—</dd>
+              <dt>Registration</dt>
+              <dd><button id="reg" class="link">—</button></dd>
+            </dl>
+            <p id="extra"></p>
+          </section>
+          <section>
+            <h2>Detection settings</h2>
+            <form id="settings">
+              <label
+                >Method<select id="method">
+                  <option value="sindh">Sindh · blue-shift classifier</option>
+                  <option value="difference">Mean absolute difference</option>
+                </select></label
+              >
+              <label
+                ><span class="row"
+                  >Score threshold <output id="value">0.50</output></span
+                ><input
+                  type="range"
+                  id="threshold"
+                  min=".01"
+                  max="1"
+                  step=".01"
+                  value=".50"
+              /></label>
+              <label class="row"
+                >Minimum area (px)<input
+                  id="minimum"
+                  required
+                  type="number"
+                  min="1"
+                  max="100000"
+                  value="64"
+              /></label>
+              <label class="check"
+                ><input type="checkbox" id="align" /> Correct small
+                offsets</label
+              ><button class="primary" id="apply" disabled>
+                Update analysis
+              </button>
+            </form>
+          </section>
+        </aside>
+      </div>
+      <div class="notice">
+        <b>Research preview</b> · Optical changes can reflect clouds, shadows or
+        seasonal variation. Never use this map to assess safety or direct
+        emergency response.
+      </div>
+      <footer>
+        DisasterMap AI &nbsp; / &nbsp; INZAMAM428
+        <span id="credit">NASA Earth Observatory · USGS Landsat</span>
+      </footer>
+    </main>
+    <dialog id="upload">
+      <form id="pair">
+        <div class="row">
+          <h2>Compare images</h2>
+          <button type="button" class="close" aria-label="Close">✕</button>
+        </div>
+        <p>
+          Choose two aligned views of the same scene. Use identical dimensions,
+          up to 3 megapixels and 8 MiB each. PNG, JPEG and WebP are supported.
+        </p>
+        <label
+          >Earlier image<input
+            required
+            type="file"
+            name="before"
+            accept=".png,.jpg,.jpeg,.webp"
+        /></label>
+        <label
+          >Later image<input
+            required
+            type="file"
+            name="after"
+            accept=".png,.jpg,.jpeg,.webp"
+        /></label>
+        <details>
+          <summary>Optional footprints and coordinates</summary>
+          <label
+            >Building footprint mask · white on black<input
+              type="file"
+              name="footprint"
+              accept=".png,.webp"
+          /></label>
+          <label
+            >WGS84 bounds · west, south, east, north<input
+              name="bounds"
+              type="text"
+              placeholder="Enter four decimal coordinates"
+          /></label>
+          <p>
+            Only for north-up imagery on an evenly spaced longitude and latitude
+            grid. Use the earlier image's outer edges.
+          </p>
+        </details>
+        <p>
+          Uploads start in general difference mode and stay on this computer.
+        </p>
+        <div role="alert" id="problem"></div>
+        <button class="primary" id="run">Analyze pair</button>
+      </form>
+    </dialog>
+    <dialog id="info">
+      <div class="row">
+        <h2 id="heading"></h2>
+        <button aria-label="Close" class="close">✕</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+{
+  "errors": [
+    {
+      "x": 270,
+      "y": 770,
+      "score": 0.2084,
+      "kind": "Missed change"
+    },
+    {
+      "x": 390,
+      "y": 830,
+      "score": 0.179,
+      "kind": "Missed change"
+    },
+    {
+      "x": 450,
+      "y": 830,
+      "score": 0.3143,
+      "kind": "Missed change"
+    },
+    {
+      "x": 270,
+      "y": 1010,
+      "score": 0.4239,
+      "kind": "Missed change"
+    },
+    {
+      "x": 330,
+      "y": 1010,
+      "score": 0.1067,
+      "kind": "Missed change"
+    },
+    {
+      "x": 450,
+      "y": 1130,
+      "score": 0.3063,
+      "kind": "Missed change"
+    },
+    {
+      "x": 390,
+      "y": 1370,
+      "score": 0.0509,
+      "kind": "Missed change"
+    },
+    {
+      "x": 90,
+      "y": 1070,
+      "score": 0.5038,
+      "kind": "False positive"
+    },
+    {
+      "x": 690,
+      "y": 1070,
+      "score": 0.5808,
+      "kind": "False positive"
+    },
+    {
+      "x": 630,
+      "y": 1130,
+      "score": 0.7175,
+      "kind": "False positive"
+    },
+    {
+      "x": 510,
+      "y": 1250,
+      "score": 0.8664,
+      "kind": "False positive"
+    }
+  ],
+  "training_points": 89,
+  "test_points": 79,
+  "test_positives": 28,
+  "logistic": {
+    "threshold": 0.5,
+    "tp": 21,
+    "tn": 47,
+    "fp": 4,
+    "fn": 7,
+    "precision": 0.84,
+    "recall": 0.75,
+    "f1": 0.7924528301886793,
+    "iou": 0.65625
+  },
+  "absolute_change": {
+    "threshold": 0.16,
+    "tp": 24,
+    "tn": 34,
+    "fp": 17,
+    "fn": 4,
+    "precision": 0.5853658536585366,
+    "recall": 0.8571428571428571,
+    "f1": 0.6956521739130435,
+    "iou": 0.5333333333333333
+  },
+  "inputs": {
+    "before.webp": "e0c77a258cdc75a803614e6ffdd8890cf01cfea11e8cf891162e21311f9a921f",
+    "after.webp": "7b3b595d5187457a45e54a48981976c357c3a1d82d9082c18a747dce82f7b876",
+    "labels.json": "285781f5e6007853d77a865e734a3f2286f97bde1eabe400f5456d1d77409e23"
+  }
+}
